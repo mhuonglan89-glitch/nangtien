@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Change Password - MATESTUDY</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+
+    <style>
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper .form-control {
+            padding-right: 45px;
+        }
+
+        .password-wrapper i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: #6c757d;
+        }
+
+        .password-wrapper i:hover {
+            color: var(--bs-primary);
+        }
+
+        .strength-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            transition: all 0.4s;
+        }
+
+        .password-requirements .req-item::before {
+            content: "✕";
+            color: #ff4d4f;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .password-requirements .req-item.valid::before {
+            content: "✓";
+            color: #52c41a;
+        }
+
+        .password-requirements .req-item.valid {
+            color: var(--bs-success);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <!-- Modal Search Start -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Search by keyword</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex align-items-center">
+                    <div class="input-group w-75 mx-auto d-flex">
+                        <input type="search" class="form-control p-3" placeholder="Keywords"
+                            aria-describedby="search-icon-1">
+                        <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="container-fluid page-header py-5">
+        <h1 class="text-center text-white display-6">Change Password</h1>
+    </div>
+
+    <!-- Change Password Start -->
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-12">
+                    <ul class="nav nav-tabs mb-5">
+                        <li class="nav-item">
+                            <a class="nav-link" href="user.html">
+                                <i class='bx bx-user me-2'></i>Account Info
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="setPass.html">
+                                <i class='bx bx-lock-alt me-2'></i>Change Password
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="order-history.html">
+                                <i class='bx bx-history me-2'></i>Order History
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-5">
+                            <form id="formChangePassword">
+                                <div class="row g-4">
+
+                                    <div class="col-md-12">
+                                        <label class="form-label fw-semibold">Current Password</label>
+                                        <div class="password-wrapper">
+                                            <input type="password" id="currentPassword" class="form-control"
+                                                placeholder="Enter your current password" required>
+                                            <i class='bx bx-hide toggle-password'></i>
+                                        </div>
+                                        <small class="text-danger d-none" id="currentError">Current password is incorrect.</small>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label class="form-label fw-semibold">New Password</label>
+                                        <div class="password-wrapper">
+                                            <input type="password" id="newPassword" class="form-control"
+                                                placeholder="At least 8 characters" required>
+                                            <i class='bx bx-hide toggle-password'></i>
+                                        </div>
+                                        <div class="password-strength mt-2 d-flex align-items-center gap-2">
+                                            <div class="strength-bar flex-fill"></div>
+                                            <small class="strength-text text-muted">Weak</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label class="form-label fw-semibold">Confirm New Password</label>
+                                        <div class="password-wrapper">
+                                            <input type="password" id="confirmPassword" class="form-control"
+                                                placeholder="Re-enter the new password" required>
+                                            <i class='bx bx-hide toggle-password'></i>
+                                        </div>
+                                        <small class="text-danger d-none" id="confirmError">Passwords do not match.</small>
+                                    </div>
+                                </div>
+
+                                <div class="password-requirements bg-light p-4 rounded mt-4">
+                                    <p class="mb-2 fw-bold">Password Requirements:</p>
+                                    <ul class="list-unstyled mb-0 ps-3">
+                                        <li class="req-item" data-req="length">At least 8 characters</li>
+                                        <li class="req-item" data-req="uppercase">At least one uppercase letter (A-Z)</li>
+                                        <li class="req-item" data-req="number">At least one number (0-9)</li>
+                                        <li class="req-item" data-req="special">At least one special character (!@#$%^&*...)</li>
+                                    </ul>
+                                </div>
+
+                                <div class="mt-5 d-flex flex-wrap gap-3">
+                                    <button type="submit" class="btn btn-primary rounded-pill py-3 px-5">
+                                        Update Password
+                                    </button>
+                                    <button type="reset" class="btn btn-outline-secondary rounded-pill py-3 px-5">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <a href="#" class="btn btn-primary border-3 border-primary rounded-circle back-to-top">
+        <i class="fa fa-arrow-up"></i>
+    </a>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+
+    <script>
+        // Toggle password visibility
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', () => {
+                const input = icon.previousElementSibling;
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.replace('bx-hide', 'bx-show');
+                } else {
+                    input.type = 'password';
+                    icon.classList.replace('bx-show', 'bx-hide');
+                }
+            });
+        });
+
+        // Password strength check
+        const newPassword = document.getElementById('newPassword');
+        const strengthBar = document.querySelector('.strength-bar');
+        const strengthText = document.querySelector('.strength-text');
+        const reqItems = document.querySelectorAll('.req-item');
+
+        newPassword.addEventListener('input', () => {
+            const val = newPassword.value;
+            let strength = 0;
+
+            const checks = {
+                length: val.length >= 8,
+                uppercase: /[A-Z]/.test(val),
+                number: /\d/.test(val),
+                special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(val)
+            };
+
+            reqItems.forEach(item => {
+                if (checks[item.dataset.req]) {
+                    item.classList.add('valid');
+                    strength++;
+                } else {
+                    item.classList.remove('valid');
+                }
+            });
+
+            const percent = (strength / 4) * 100;
+            strengthBar.style.width = percent + '%';
+
+            if (strength === 0) {
+                strengthText.textContent = 'Weak';
+                strengthBar.style.background = '#ff4d4f';
+            } else if (strength <= 2) {
+                strengthText.textContent = 'Medium';
+                strengthBar.style.background = '#ffa940';
+            } else if (strength === 3) {
+                strengthText.textContent = 'Strong';
+                strengthBar.style.background = '#f5a425';
+            } else {
+                strengthText.textContent = 'Very strong';
+                strengthBar.style.background = '#52c41a';
+            }
+        });
+
+        // Form submit (demo)
+        document.getElementById('formChangePassword').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            document.getElementById('currentError').classList.add('d-none');
+            document.getElementById('confirmError').classList.add('d-none');
+
+            let hasError = false;
+
+            if (current !== '12345678') { // Demo
+                document.getElementById('currentError').classList.remove('d-none');
+                hasError = true;
+            }
+            if (newPass !== confirm) {
+                document.getElementById('confirmError').classList.remove('d-none');
+                hasError = true;
+            }
+            if (newPass.length < 8) {
+                alert('New password must be at least 8 characters!');
+                hasError = true;
+            }
+
+            if (!hasError) {
+                alert('Password changed successfully!');
+                this.reset();
+                strengthBar.style.width = '0%';
+                strengthText.textContent = 'Weak';
+                reqItems.forEach(i => i.classList.remove('valid'));
+            }
+        });
+    </script>
+</body>
+
+</html>

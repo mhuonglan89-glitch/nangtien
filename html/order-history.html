@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Order History - Fruitables</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <!-- Modal Search Start -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Search by keyword</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex align-items-center">
+                    <div class="input-group w-75 mx-auto d-flex">
+                        <input type="search" class="form-control p-3" placeholder="Keywords"
+                            aria-describedby="search-icon-1">
+                        <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-5">
+        <h1 class="text-center text-white display-6">Order History</h1>
+    </div>
+
+    <!-- Order History Start -->
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-12">
+                    <ul class="nav nav-tabs mb-5">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="user.html">
+                                <i class='bx bx-user me-2'></i>Account Information
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="setPass.html">
+                                <i class='bx bx-lock-alt me-2'></i>Change Password
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="order-history.html">
+                                <i class='bx bx-history me-2'></i>Order History
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- If no orders -->
+                    <!--
+                    <div class="text-center py-5">
+                        <i class="fas fa-shopping-bag fa-5x text-secondary mb-4"></i>
+                        <h4>You have no orders yet</h4>
+                        <a href="shop.html" class="btn btn-primary rounded-pill py-3 px-5 mt-3">Continue Shopping</a>
+                    </div>
+                    -->
+
+                    <!-- Order List -->
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Order Code</th>
+                                    <th>Order Date</th>
+                                    <th>Products</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Order 1 -->
+                                <tr>
+                                    <td>#ORD-2025-001</td>
+                                    <td>15/11/2025</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="../img/fruite-item-5.jpg" class="img-fluid rounded"
+                                                style="width: 50px; height: 50px;" alt="">
+                                            <div class="ms-3">
+                                                <p class="mb-0 fw-bold">Shine Muscat Grapes</p>
+                                                <small class="text-muted">2kg × 120,000₫</small>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center mt-2">
+                                            <img src="../img/fruite-item-1.jpg" class="img-fluid rounded"
+                                                style="width: 50px; height: 50px;" alt="">
+                                            <div class="ms-3">
+                                                <p class="mb-0 fw-bold">California Oranges</p>
+                                                <small class="text-muted">3kg × 85,000₫</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold text-danger fs-5">705,000₫</td>
+                                    <td><span class="badge bg-success">Delivered</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm rounded-pill" data-bs-toggle="modal"
+                                            data-bs-target="#orderDetail1">
+                                            View
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Order 2 -->
+                                <tr>
+                                    <td>#ORD-2025-002</td>
+                                    <td>10/11/2025</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="../img/fruite-item-3.jpg" class="img-fluid rounded"
+                                                style="width: 50px; height: 50px;" alt="">
+                                            <div class="ms-3">
+                                                <p class="mb-0 fw-bold">Cau Bananas</p>
+                                                <small class="text-muted">5 bunches × 35,000₫</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold text-danger fs-5">175,000₫</td>
+                                    <td><span class="badge bg-warning text-dark">In Delivery</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm rounded-pill" data-bs-toggle="modal"
+                                            data-bs-target="#orderDetail2">
+                                            View
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Order 3 -->
+                                <tr>
+                                    <td>#ORD-2024-089</td>
+                                    <td>28/10/2025</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="../img/fruite-item-2.jpg" class="img-fluid rounded"
+                                                style="width: 50px; height: 50px;" alt="">
+                                            <div class="ms-3">
+                                                <p class="mb-0 fw-bold">Da Lat Strawberries</p>
+                                                <small class="text-muted">4 boxes × 150,000₫</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold text-danger fs-5">600,000₫</td>
+                                    <td><span class="badge bg-secondary">Cancelled</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm rounded-pill" data-bs-toggle="modal"
+                                            data-bs-target="#orderDetail3">
+                                            View
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Back to shopping -->
+                    <div class="text-center mt-5">
+                        <a href="shop.html" class="btn btn-primary rounded-pill py-3 px-5">
+                            <i class="fa fa-arrow-left me-2"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Order Detail #ORD-2025-001 -->
+    <div class="modal fade" id="orderDetail1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Order Details #ORD-2025-001</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Order Date:</strong> 15/11/2025 14:30</p>
+                    <p><strong>Status:</strong> <span class="badge bg-success">Delivered</span></p>
+                    <p><strong>Shipping Address:</strong> 123 Le Loi Street, District 1, Ho Chi Minh City</p>
+                    <hr>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Shine Muscat Grapes</td>
+                                <td>2kg</td>
+                                <td>120,000₫</td>
+                                <td>240,000₫</td>
+                            </tr>
+                            <tr>
+                                <td>California Oranges</td>
+                                <td>3kg</td>
+                                <td>85,000₫</td>
+                                <td>255,000₫</td>
+                            </tr>
+                            <tr>
+                                <td>Shipping Fee</td>
+                                <td colspan="2"></td>
+                                <td>30,000₫</td>
+                            </tr>
+                            <tr class="table-primary">
+                                <td colspan="3" class="text-end fw-bold">Grand Total</td>
+                                <td class="fw-bold text-danger">705,000₫</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="#" class="btn btn-primary">Reorder This</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <a href="#" class="btn btn-primary border-3 border-primary rounded-circle back-to-top">
+        <i class="fa fa-arrow-up"></i>
+    </a>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/include.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
